@@ -2,9 +2,11 @@ import base64
 import json
 import os
 from io import BytesIO
-from PIL import Image
-from groq import Groq
+
 from dotenv import load_dotenv
+from groq import Groq
+from PIL import Image
+
 from src.schemas import ExtractedInvoiceData
 
 load_dotenv()
@@ -47,9 +49,7 @@ def parse_document_image(image_bytes: bytes) -> ExtractedInvoiceData:
                     {"type": "text", "text": prompt},
                     {
                         "type": "image_url",
-                        "image_url": {
-                            "url": f"data:image/jpeg;base64,{base64_image}"
-                        },
+                        "image_url": {"url": f"data:image/jpeg;base64,{base64_image}"},
                     },
                 ],
             }

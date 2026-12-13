@@ -1,5 +1,8 @@
 # 📄 Multimodal Document Parser API
 
+[![CI](https://github.com/sohamdeokar101-coder/multimodal-document-parser-api/actions/workflows/ci.yml/badge.svg)](https://github.com/sohamdeokar101-coder/multimodal-document-parser-api/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+
 > A standard style for README files
 
 An asynchronous FastAPI service designed to ingest complex multi-format unstructured documents (PDFs, DOCX, scanned images), execute layout analysis, perform Vision-Language (VLM) / OCR extraction, and return structured JSON and LLM-ready Markdown payloads.
@@ -118,3 +121,21 @@ FastAPI Framework - High-performance Python web framework.
 Unstructured - Open-source document parsing library for LLM workflows.
 
 Standard Readme Specification - Standardized specification for open-source documentation.
+
+---
+
+## 🧪 Development
+
+```bash
+cp .env.example .env   # then fill in your local settings (never commit .env)
+pip install ruff pytest
+ruff check .      # lint
+ruff format .     # auto-format
+pytest            # run the test suite
+```
+
+Every push and pull request runs the same checks in GitHub Actions (`.github/workflows/ci.yml`).
+
+## 📄 License
+
+Released under the [MIT License](LICENSE).

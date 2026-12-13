@@ -1,4 +1,6 @@
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.concurrency import run_in_threadpool
+
 from src.parser import parse_document_image
 from src.schemas import ParsingResponse
 
@@ -17,7 +19,7 @@ def health_check():
 @app.post("/parse-document", response_model=ParsingResponse)
 async def parse_document_endpoint(file: UploadFile = File(...)):
     """Accepts document image upload (PNG, JPG, JPEG) and returns parsed JSON schema."""
-    if not file.content_type.startswith("image/"):
+    if not (file.content_type or "").startswith("image/"):
         raise HTTPException(
             status_code=400,
             detail="Invalid file format. Please upload an image file (PNG, JPG, JPEG).",
@@ -25,7 +27,9 @@ async def parse_document_endpoint(file: UploadFile = File(...)):
 
     try:
         image_bytes = await file.read()
-        extracted_data = parse_document_image(image_bytes)
+        # The Groq client is synchronous: run it in a worker thread so the event loop
+        # keeps serving other requests while the vision model responds.
+        extracted_data = await run_in_threadpool(parse_document_image, image_bytes)
 
         return ParsingResponse(
             filename=file.filename,
@@ -35,5 +39,5 @@ async def parse_document_endpoint(file: UploadFile = File(...)):
     except Exception as e:
         raise HTTPException(
             status_code=500,
-            detail=f"Failed to parse document: {str(e)}",
-        )
+            detail=f"Failed to parse document: {e!s}",
+        ) from e

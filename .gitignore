@@ -6,3 +6,24 @@ logs/
 sample_docs/*.jpg
 sample_docs/*.png
 .DS_Store
+# Python
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Secrets / local config
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs & OS files
+logs/*.log
+*.log
+.idea/
+.vscode/

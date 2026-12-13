@@ -1,4 +1,3 @@
-from typing import List, Optional
 from pydantic import BaseModel, Field
 
 
@@ -10,12 +9,18 @@ class InvoiceLineItem(BaseModel):
 
 
 class ExtractedInvoiceData(BaseModel):
-    invoice_number: Optional[str] = Field(default=None, description="Unique invoice ID or identifier")
-    vendor_name: Optional[str] = Field(default=None, description="Name of the issuing merchant or organization")
-    invoice_date: Optional[str] = Field(default=None, description="Date of the invoice (YYYY-MM-DD if possible)")
+    invoice_number: str | None = Field(default=None, description="Unique invoice ID or identifier")
+    vendor_name: str | None = Field(
+        default=None, description="Name of the issuing merchant or organization"
+    )
+    invoice_date: str | None = Field(
+        default=None, description="Date of the invoice (YYYY-MM-DD if possible)"
+    )
     total_amount: float = Field(description="Total invoice balance or final amount due")
-    tax_amount: Optional[float] = Field(default=0.0, description="Sales tax or VAT amount")
-    line_items: List[InvoiceLineItem] = Field(default_factory=list, description="List of individual items purchased")
+    tax_amount: float | None = Field(default=0.0, description="Sales tax or VAT amount")
+    line_items: list[InvoiceLineItem] = Field(
+        default_factory=list, description="List of individual items purchased"
+    )
     extraction_confidence: float = Field(
         description="Estimated confidence score (0.0 to 1.0) of extracted details"
     )
